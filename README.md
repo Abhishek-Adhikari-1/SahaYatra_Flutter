@@ -20,4 +20,4 @@ For **Drivers**, it acts as a digital cockpit to start trips, navigate routes, a
 
 ### Part of the SahaYatra Ecosystem
 - 💻 [Admin Dashboard (Next.js)](https://github.com/Abhishek-Adhikari-1/SahaYatra_Web.git)
-- ⚙️ [Backend API (Bun)](https://github.com/Abhishek-Adhikari-1/SahaYatra_Backend.git)
+- ⚙️ [Backend API (NestJS)](https://github.com/Abhishek-Adhikari-1/SahaYatra_Backend.git)
