@@ -5,10 +5,21 @@ class AppButton extends StatelessWidget {
     super.key,
     required this.labelText,
     required this.onPressed,
+    this.isLoading = false,
   });
 
   final String labelText;
   final VoidCallback? onPressed;
+  final bool isLoading;
+
+  Widget _spin() => SizedBox(
+    width: 22,
+    height: 22,
+    child: CircularProgressIndicator(
+      strokeWidth: 2.5,
+      color: Colors.white,
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +30,7 @@ class AppButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(10),
         ),
       ),
-      child: Text(labelText),
+      child: isLoading ? _spin() : Text(labelText),
     );
   }
 }
