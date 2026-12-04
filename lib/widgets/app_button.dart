@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-class MyButtonWidget extends StatelessWidget {
+class AppButton extends StatelessWidget {
   const new({
     super.key,
     required this.labelText,
