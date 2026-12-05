@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:sahayatra/widgets/app_button.dart';
+import 'package:sahayatra/widgets/app_text_field.dart';
 
 class ParentLoginForm extends StatefulWidget {
   const ParentLoginForm({super.key});
@@ -9,6 +11,47 @@ class ParentLoginForm extends StatefulWidget {
 
 class _ParentLoginFormState extends State<ParentLoginForm> {
   final _formKey = GlobalKey<FormState>();
+  final _phoneController = TextEditingController();
+  final _otpController = TextEditingController();
+
+  bool _isLoading = false;
+  bool _otpSent = false;
+
+  @override
+  void dispose() {
+    _phoneController.dispose();
+    _otpController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _sendOtp() async {
+    setState(() => _isLoading = true);
+    // TODO: send otp API call
+    await Future.delayed(const Duration(seconds: 2));
+    if (mounted) {
+      setState(() {
+        _isLoading = false;
+        _otpSent = true;
+      });
+    }
+  }
+
+  Future<void> _verifyOtp() async {
+    setState(() => _isLoading = true);
+    // TODO: verify otp API call
+    await Future.delayed(const Duration(seconds: 2));
+    if (mounted) {
+      setState(() => _isLoading = false);
+      // TODO: Navigate on success
+    }
+  }
+
+  void _resetOtp() {
+    setState(() {
+      _otpSent = false;
+      _otpController.clear();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -16,6 +59,53 @@ class _ParentLoginFormState extends State<ParentLoginForm> {
       key: _formKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AppTextField(
+            controller: _phoneController,
+            labelText: "Mobile number",
+            keyboardType: TextInputType.phone,
+            prefixText: "+977 ",
+            // maxLength: 10,
+            // enabled: !_otpSent,
+          ),
+
+          if (_otpSent) ...[
+            const SizedBox(height: 16),
+            AppTextField(
+              controller: _otpController,
+              labelText: "Enter OTP",
+              keyboardType: TextInputType.number,
+              // maxLength: 6,
+            ),
+          ],
+
+          const SizedBox(height: 24),
+
+          _otpSent
+              ? AppButton(
+                  labelText: "Verify OTP",
+                  onPressed: _isLoading ? null : _verifyOtp,
+                  isLoading: _isLoading,
+                  loadingText: "Verifying...",
+                )
+              : AppButton(
+                  labelText: "Send Code",
+                  onPressed: _isLoading ? null : _sendOtp,
+                  isLoading: _isLoading,
+                  loadingText: "Sending...",
+                ),
+
+          if (_otpSent)
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: Center(
+                child: TextButton(
+                  onPressed: _isLoading ? null : _resetOtp,
+                  child: const Text("Resend Code"),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }

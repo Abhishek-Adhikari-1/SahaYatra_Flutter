@@ -68,6 +68,8 @@ class _LoginStateFulFormState extends State<_LoginStateFulForm> {
                 },
               ),
 
+              const SizedBox(height: 20),
+
               // Form
               _role == Role.parent
                   ? const ParentLoginForm()

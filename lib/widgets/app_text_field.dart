@@ -7,12 +7,14 @@ class AppTextField extends StatelessWidget {
     required this.labelText,
     this.keyboardType,
     this.validator,
+    this.prefixText,
   });
 
   final TextEditingController controller;
   final String labelText;
   final TextInputType? keyboardType;
   final FormFieldValidator<String>? validator;
+  final String? prefixText;
 
   @override
   Widget build(BuildContext context) {
@@ -26,6 +28,7 @@ class AppTextField extends StatelessWidget {
           ),
         ),
         labelText: labelText,
+        prefixText: prefixText,
       ),
       validator: validator,
     );

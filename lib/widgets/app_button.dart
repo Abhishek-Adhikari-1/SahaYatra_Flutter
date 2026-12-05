@@ -1,36 +1,46 @@
 import 'package:material_ui/material_ui.dart';
 
 class AppButton extends StatelessWidget {
-  const new({
+  const AppButton({
     super.key,
     required this.labelText,
     required this.onPressed,
     this.isLoading = false,
+    this.loadingText = "Loading...",
   });
 
   final String labelText;
   final VoidCallback? onPressed;
   final bool isLoading;
-
-  Widget _spin() => SizedBox(
-    width: 22,
-    height: 22,
-    child: CircularProgressIndicator(
-      strokeWidth: 2.5,
-      color: Colors.white,
-    ),
-  );
+  final String loadingText;
 
   @override
   Widget build(BuildContext context) {
     return FilledButton(
-      onPressed: onPressed,
+      onPressed: isLoading ? null : onPressed,
       style: FilledButton.styleFrom(
+        minimumSize: const Size(160, 50),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(12),
         ),
       ),
-      child: isLoading ? _spin() : Text(labelText),
+      child: isLoading
+          ? Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2.5,
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Text(loadingText),
+              ],
+            )
+          : Text(labelText),
     );
   }
 }
