@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:sahayatra/utils/validators.dart';
 import 'package:sahayatra/widgets/app_button.dart';
@@ -57,7 +59,7 @@ class _ParentLoginFormState extends State<ParentLoginForm> {
     }
   }
 
-  void _resetOtp() {
+  void _changeNumber() {
     setState(() {
       _otpSent = false;
       _otpController.clear();
@@ -77,6 +79,9 @@ class _ParentLoginFormState extends State<ParentLoginForm> {
             keyboardType: TextInputType.phone,
             prefixText: "+977 ",
             textInputAction: TextInputAction.next,
+            enabled: !_otpSent,
+            maxLength: 10,
+            counterText: "",
             validator: compose([
               requiredText(message: "Mobile number can't be empty"),
               digitsOnly(),
@@ -91,6 +96,8 @@ class _ParentLoginFormState extends State<ParentLoginForm> {
               labelText: "Enter OTP",
               keyboardType: TextInputType.number,
               maxLength: 6,
+              autofocus: true,
+              autofillHints: const [AutofillHints.oneTimeCode],
               validator: compose([
                 requiredText(message: "OTP can't be empty"),
                 digitsOnly(),
@@ -120,8 +127,8 @@ class _ParentLoginFormState extends State<ParentLoginForm> {
               padding: const EdgeInsets.only(top: 12),
               child: Center(
                 child: TextButton(
-                  onPressed: _isLoading ? null : _resetOtp,
-                  child: const Text("Resend Code"),
+                  onPressed: _isLoading ? null : _changeNumber,
+                  child: const Text("Change number"),
                 ),
               ),
             ),
