@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:sahayatra/utils/validators.dart';
 import 'package:sahayatra/widgets/app_button.dart';
 import 'package:sahayatra/widgets/app_text_field.dart';
 
@@ -24,7 +25,12 @@ class _DriverLoginFormState extends State<DriverLoginForm> {
   }
 
   Future<void> _login() async {
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
+
     setState(() => _isLoading = true);
+
     // TODO: login API call
     await Future.delayed(const Duration(seconds: 2));
     if (mounted) {
@@ -42,7 +48,14 @@ class _DriverLoginFormState extends State<DriverLoginForm> {
           AppTextField(
             controller: _codeController,
             labelText: "Driver code",
-            prefixText: "D",
+            prefixText: "D ",
+            keyboardType: TextInputType.number,
+            textInputAction: TextInputAction.next,
+            validator: compose([
+              requiredText(message: "Driver code can't be empty"),
+              digitsOnly(),
+              minLength(6),
+            ]),
           ),
 
           const SizedBox(height: 16),
@@ -52,6 +65,10 @@ class _DriverLoginFormState extends State<DriverLoginForm> {
             labelText: "PIN",
             keyboardType: TextInputType.number,
             obscureText: true,
+            validator: compose([
+              requiredText(message: "PIN can't be empty"),
+              digitsOnly(),
+            ]),
           ),
 
           const SizedBox(height: 24),

@@ -30,6 +30,7 @@ class AppTextField extends StatelessWidget {
       controller: controller,
       keyboardType: keyboardType,
       textInputAction: textInputAction,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
       maxLength: maxLength,
       obscureText: obscureText,
       decoration: InputDecoration(

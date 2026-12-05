@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:sahayatra/utils/validators.dart';
 import 'package:sahayatra/widgets/app_button.dart';
 import 'package:sahayatra/widgets/app_text_field.dart';
 
@@ -25,7 +26,12 @@ class _ParentLoginFormState extends State<ParentLoginForm> {
   }
 
   Future<void> _sendOtp() async {
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
+
     setState(() => _isLoading = true);
+
     // TODO: send otp API call
     await Future.delayed(const Duration(seconds: 2));
     if (mounted) {
@@ -37,7 +43,12 @@ class _ParentLoginFormState extends State<ParentLoginForm> {
   }
 
   Future<void> _verifyOtp() async {
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
+
     setState(() => _isLoading = true);
+
     // TODO: verify otp API call
     await Future.delayed(const Duration(seconds: 2));
     if (mounted) {
@@ -66,6 +77,11 @@ class _ParentLoginFormState extends State<ParentLoginForm> {
             keyboardType: TextInputType.phone,
             prefixText: "+977 ",
             textInputAction: TextInputAction.next,
+            validator: compose([
+              requiredText(message: "Mobile number can't be empty"),
+              digitsOnly(),
+              phoneNumberValidator(),
+            ]),
           ),
 
           if (_otpSent) ...[
@@ -75,6 +91,11 @@ class _ParentLoginFormState extends State<ParentLoginForm> {
               labelText: "Enter OTP",
               keyboardType: TextInputType.number,
               maxLength: 6,
+              validator: compose([
+                requiredText(message: "OTP can't be empty"),
+                digitsOnly(),
+                minLength(6),
+              ]),
             ),
           ],
 
