@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:sahayatra/widgets/app_button.dart';
+import 'package:sahayatra/widgets/app_text_field.dart';
 
 class DriverLoginForm extends StatefulWidget {
   const DriverLoginForm({super.key});
@@ -9,6 +11,26 @@ class DriverLoginForm extends StatefulWidget {
 
 class _DriverLoginFormState extends State<DriverLoginForm> {
   final _formKey = GlobalKey<FormState>();
+  final _codeController = TextEditingController();
+  final _pinController = TextEditingController();
+
+  bool _isLoading = false;
+
+  @override
+  void dispose() {
+    _codeController.dispose();
+    _pinController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _login() async {
+    setState(() => _isLoading = true);
+    // TODO: login API call
+    await Future.delayed(const Duration(seconds: 2));
+    if (mounted) {
+      setState(() => _isLoading = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -16,6 +38,31 @@ class _DriverLoginFormState extends State<DriverLoginForm> {
       key: _formKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AppTextField(
+            controller: _codeController,
+            labelText: "Driver code",
+            prefixText: "D",
+          ),
+
+          const SizedBox(height: 16),
+
+          AppTextField(
+            controller: _pinController,
+            labelText: "PIN",
+            keyboardType: TextInputType.number,
+            obscureText: true,
+          ),
+
+          const SizedBox(height: 24),
+
+          AppButton(
+            labelText: "Login",
+            onPressed: _isLoading ? null : _login,
+            isLoading: _isLoading,
+            loadingText: "Logging in...",
+          ),
+        ],
       ),
     );
   }

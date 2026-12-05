@@ -65,8 +65,7 @@ class _ParentLoginFormState extends State<ParentLoginForm> {
             labelText: "Mobile number",
             keyboardType: TextInputType.phone,
             prefixText: "+977 ",
-            // maxLength: 10,
-            // enabled: !_otpSent,
+            textInputAction: TextInputAction.next,
           ),
 
           if (_otpSent) ...[
@@ -75,7 +74,7 @@ class _ParentLoginFormState extends State<ParentLoginForm> {
               controller: _otpController,
               labelText: "Enter OTP",
               keyboardType: TextInputType.number,
-              // maxLength: 6,
+              maxLength: 6,
             ),
           ],
 
