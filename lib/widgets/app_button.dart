@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:sahayatra/widgets/app_loading.dart';
 
 class AppButton extends StatelessWidget {
   const AppButton({
@@ -31,9 +32,8 @@ class AppButton extends StatelessWidget {
                 const SizedBox(
                   width: 20,
                   height: 20,
-                  child: CircularProgressIndicator(
+                  child: AppLoading(
                     strokeWidth: 2.5,
-                    color: Colors.white,
                   ),
                 ),
                 const SizedBox(width: 10),
