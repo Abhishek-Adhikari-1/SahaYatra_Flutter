@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:sahayatra/screens/auth/driver_login_form.dart';
 import 'package:sahayatra/screens/auth/parent_login_form.dart';
-import 'package:sahayatra/widgets/app_button_segmented.dart';
-import 'package:sahayatra/widgets/profile_header.dart';
+import 'package:sahayatra/core/widgets/app_button_segmented.dart';
+import 'package:sahayatra/core/widgets/brand_header.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 enum Role { parent, driver }
@@ -117,7 +117,7 @@ class _Hero extends StatelessWidget {
               height: 55,
               fit: BoxFit.contain,
               colorFilter: ColorFilter.mode(
-                Colors.white,
+                foreground,
                 BlendMode.srcIn,
               ),
             ),

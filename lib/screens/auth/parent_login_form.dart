@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:sahayatra/utils/validators.dart';
-import 'package:sahayatra/widgets/app_button.dart';
-import 'package:sahayatra/widgets/app_text_field.dart';
+import 'package:sahayatra/core/utils/validators.dart';
+import 'package:sahayatra/core/widgets/app_button.dart';
+import 'package:sahayatra/core/widgets/app_text_field.dart';
 
 class ParentLoginForm extends StatefulWidget {
   const ParentLoginForm({super.key});

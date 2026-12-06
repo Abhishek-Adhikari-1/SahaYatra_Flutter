@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:sahayatra/widgets/app_loading.dart';
+import 'package:sahayatra/core/theme/app_tokens.dart';
+import 'package:sahayatra/core/widgets/app_loading.dart';
 
 class AppButton extends StatelessWidget {
   const AppButton({
@@ -22,7 +23,7 @@ class AppButton extends StatelessWidget {
       style: FilledButton.styleFrom(
         minimumSize: const Size(160, 50),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: AppRadius.all,
         ),
       ),
       child: isLoading

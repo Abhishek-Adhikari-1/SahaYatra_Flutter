@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:sahayatra/widgets/app_loading.dart';
+import 'package:sahayatra/core/widgets/app_loading.dart';
 
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
