@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:sahayatra/core/theme/app_tokens.dart';
 
 class BrandHeader extends StatelessWidget {
   const BrandHeader({
@@ -46,7 +47,9 @@ class BrandHeader extends StatelessWidget {
                               child: Icon(
                                 icon,
                                 size: size,
-                                color: foreground.withValues(alpha: 0.08),
+                                color: foreground.withValues(
+                                  alpha: AppOpacity.headerGlyph,
+                                ),
                               ),
                             ),
                           ),

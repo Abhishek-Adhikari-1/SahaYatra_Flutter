@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:sahayatra/core/theme/app_tokens.dart';
 import 'package:sahayatra/core/utils/validators.dart';
 import 'package:sahayatra/core/widgets/app_button.dart';
 import 'package:sahayatra/core/widgets/app_text_field.dart';
@@ -90,7 +91,7 @@ class _ParentLoginFormState extends State<ParentLoginForm> {
           ),
 
           if (_otpSent) ...[
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.lg),
             AppTextField(
               controller: _otpController,
               labelText: "Enter OTP",
@@ -106,7 +107,7 @@ class _ParentLoginFormState extends State<ParentLoginForm> {
             ),
           ],
 
-          const SizedBox(height: 24),
+          const SizedBox(height: AppSpacing.xl),
 
           _otpSent
               ? AppButton(
@@ -124,7 +125,7 @@ class _ParentLoginFormState extends State<ParentLoginForm> {
 
           if (_otpSent)
             Padding(
-              padding: const EdgeInsets.only(top: 12),
+              padding: const EdgeInsets.only(top: AppSpacing.md),
               child: Center(
                 child: TextButton(
                   onPressed: _isLoading ? null : _changeNumber,

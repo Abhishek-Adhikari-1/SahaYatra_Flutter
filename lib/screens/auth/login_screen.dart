@@ -4,6 +4,7 @@ import 'package:sahayatra/screens/auth/parent_login_form.dart';
 import 'package:sahayatra/core/widgets/app_button_segmented.dart';
 import 'package:sahayatra/core/widgets/brand_header.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:sahayatra/core/theme/app_tokens.dart';
 
 enum Role { parent, driver }
 
@@ -36,15 +37,9 @@ class _LoginStateFulFormState extends State<_LoginStateFulForm> {
         // Header
         _Hero(),
 
-        const SizedBox(height: 20),
-
         // Body section
         Padding(
-          padding: const EdgeInsets.only(
-            left: 24,
-            right: 24,
-          ),
-
+          padding: const EdgeInsets.all(AppSpacing.page),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -68,12 +63,17 @@ class _LoginStateFulFormState extends State<_LoginStateFulForm> {
                 },
               ),
 
-              const SizedBox(height: 20),
+              const SizedBox(height: AppSpacing.xl),
 
               // Form
-              _role == Role.parent
-                  ? const ParentLoginForm()
-                  : const DriverLoginForm(),
+              switch (_role) {
+                Role.parent => const ParentLoginForm(
+                  key: ValueKey(Role.parent),
+                ),
+                Role.driver => const DriverLoginForm(
+                  key: ValueKey(Role.driver),
+                ),
+              },
             ],
           ),
         ),
@@ -101,20 +101,20 @@ class _Hero extends StatelessWidget {
           const SizedBox(height: 25),
           // App icon in a container
           Container(
-            padding: const EdgeInsets.all(10),
+            padding: const EdgeInsets.all(AppSpacing.md),
             decoration: BoxDecoration(
-              color: foreground.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(10),
+              color: foreground.withValues(alpha: AppOpacity.logoFill),
+              borderRadius: AppRadius.all,
               border: Border.all(
-                color: foreground.withValues(alpha: 0.2),
+                color: foreground.withValues(alpha: AppOpacity.logoBorder),
                 width: 1.5,
               ),
             ),
 
             child: SvgPicture.asset(
               "assets/images/sahayatra_logo.svg",
-              width: 55,
-              height: 55,
+              width: AppSizes.logo,
+              height: AppSizes.logo,
               fit: BoxFit.contain,
               colorFilter: ColorFilter.mode(
                 foreground,
@@ -122,18 +122,19 @@ class _Hero extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: AppSpacing.xl),
           // Title
           Text(
             "SahaYatra",
             style: Theme.of(context).textTheme.displaySmall
                 ?.copyWith(color: foreground),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSpacing.xs),
           Text(
             "Know where the bus is.",
-            style: Theme.of(context).textTheme.bodyLarge
-                ?.copyWith(color: foreground.withValues(alpha: 0.85)),
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+              color: foreground.withValues(alpha: AppOpacity.onBrandSecondary),
+            ),
           ),
         ],
       ),

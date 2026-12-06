@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:sahayatra/core/theme/app_tokens.dart';
 import 'package:sahayatra/core/widgets/app_loading.dart';
 
 class SplashScreen extends StatelessWidget {
@@ -15,7 +16,7 @@ class SplashScreen extends StatelessWidget {
               strokeWidth: 5,
             ),
 
-            SizedBox(height: 25),
+            SizedBox(height: AppSpacing.xl),
 
             Text("Getting things ready..."),
           ],

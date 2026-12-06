@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sahayatra/core/utils/validators.dart';
 import 'package:sahayatra/core/widgets/app_button.dart';
 import 'package:sahayatra/core/widgets/app_text_field.dart';
+import 'package:sahayatra/core/theme/app_tokens.dart';
 
 class DriverLoginForm extends StatefulWidget {
   const DriverLoginForm({super.key});
@@ -58,7 +59,7 @@ class _DriverLoginFormState extends State<DriverLoginForm> {
             ]),
           ),
 
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
 
           AppTextField(
             controller: _pinController,
@@ -71,7 +72,7 @@ class _DriverLoginFormState extends State<DriverLoginForm> {
             ]),
           ),
 
-          const SizedBox(height: 24),
+          const SizedBox(height: AppSpacing.xl),
 
           AppButton(
             labelText: "Login",

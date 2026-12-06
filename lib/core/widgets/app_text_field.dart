@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:sahayatra/core/theme/app_tokens.dart';
 
 class AppTextField extends StatelessWidget {
   const AppTextField({
@@ -45,9 +46,7 @@ class AppTextField extends StatelessWidget {
       decoration: InputDecoration(
         counterText: counterText,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.all(
-            Radius.circular(15),
-          ),
+          borderRadius: AppRadius.all,
         ),
         labelText: labelText,
         prefixText: prefixText,
