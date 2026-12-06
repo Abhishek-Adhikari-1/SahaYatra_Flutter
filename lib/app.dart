@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:sahayatra/screens/auth/login_screen.dart';
+import 'package:sahayatra/screens/splash/splash_screen.dart';
 
 class SahaYatraApp extends StatelessWidget {
   const SahaYatraApp({super.key});
@@ -9,7 +9,7 @@ class SahaYatraApp extends StatelessWidget {
     return MaterialApp(
       title: "SahaYatra",
       debugShowCheckedModeBanner: false,
-      home: LoginScreen(),
+      home: const SplashScreen(),
     );
   }
 }
