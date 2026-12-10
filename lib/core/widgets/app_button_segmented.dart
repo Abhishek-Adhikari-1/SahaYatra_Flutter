@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:sahayatra/core/theme/app_tokens.dart';
 
 class AppButtonSegmented<T> extends StatelessWidget {
   const AppButtonSegmented({
@@ -25,6 +26,13 @@ class AppButtonSegmented<T> extends StatelessWidget {
       onSelectionChanged: onSelectionChanged,
       showSelectedIcon: showSelectedIcon,
       multiSelectionEnabled: multiSelectionEnabled,
+      style: ButtonStyle(
+        shape: WidgetStatePropertyAll<OutlinedBorder>(
+          RoundedRectangleBorder(
+            borderRadius: AppRadius.all,
+          ),
+        ),
+      ),
     );
   }
 }

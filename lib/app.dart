@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:sahayatra/core/theme/app_theme.dart';
-import 'package:sahayatra/screens/auth/login_screen.dart';
+import 'package:sahayatra/screens/onboarding/onboarding_screen.dart';
 
 class SahaYatraApp extends StatelessWidget {
   const SahaYatraApp({super.key});
@@ -13,7 +13,7 @@ class SahaYatraApp extends StatelessWidget {
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: ThemeMode.system,
-      home: const LoginScreen(),
+      home: const OnboardingScreen(),
     );
   }
 }

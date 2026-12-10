@@ -57,4 +57,7 @@ abstract final class AppOpacity {
 abstract final class AppDurations {
   // The login form fading between parent and driver.
   static const modeSwitch = Duration(milliseconds: 200);
+
+  // Page transitions in onboarding.
+  static const onboarding = Duration(milliseconds: 300);
 }
