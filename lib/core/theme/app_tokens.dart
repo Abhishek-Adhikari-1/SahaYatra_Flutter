@@ -69,4 +69,7 @@ abstract final class AppDurations {
 
   // Page transitions in onboarding.
   static const onboarding = Duration(milliseconds: 300);
+
+  static const splashEntrance = Duration(milliseconds: 700);
+  static const splashHold = Duration(milliseconds: 2000);
 }

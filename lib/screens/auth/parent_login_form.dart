@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:sahayatra/core/theme/app_tokens.dart';
 import 'package:sahayatra/core/utils/validators.dart';
@@ -109,19 +107,12 @@ class _ParentLoginFormState extends State<ParentLoginForm> {
 
           const SizedBox(height: AppSpacing.xl),
 
-          _otpSent
-              ? AppButton(
-                  labelText: "Verify OTP",
-                  onPressed: _isLoading ? null : _verifyOtp,
-                  isLoading: _isLoading,
-                  loadingText: "Verifying...",
-                )
-              : AppButton(
-                  labelText: "Send Code",
-                  onPressed: _isLoading ? null : _sendOtp,
-                  isLoading: _isLoading,
-                  loadingText: "Sending...",
-                ),
+          AppButton(
+            labelText: _otpSent ? 'Verify OTP' : 'Send Code',
+            onPressed: _otpSent ? _verifyOtp : _sendOtp,
+            isLoading: _isLoading,
+            loadingText: _otpSent ? 'Verifying...' : 'Sending...',
+          ),
 
           if (_otpSent)
             Padding(
