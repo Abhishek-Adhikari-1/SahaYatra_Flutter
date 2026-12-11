@@ -38,6 +38,8 @@ dependencies:
   flutter_svg: ^2.5.1
   flutter_native_splash: ^2.4.8
   go_router: ^18.2.0
+  m3e_progress_indicator: ^1.0.1
+  m3e_loading_indicator: ^1.0.1
 
 dev_dependencies:
   flutter_test:

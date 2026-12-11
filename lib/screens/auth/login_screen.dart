@@ -3,7 +3,6 @@ import 'package:sahayatra/screens/auth/driver_login_form.dart';
 import 'package:sahayatra/screens/auth/parent_login_form.dart';
 import 'package:sahayatra/core/widgets/app_button_segmented.dart';
 import 'package:sahayatra/core/widgets/brand_header.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sahayatra/core/theme/app_tokens.dart';
 
 enum Role { parent, driver }
@@ -99,29 +98,14 @@ class _Hero extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SizedBox(height: 25),
-          // App icon in a container
-          Container(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            decoration: BoxDecoration(
-              color: foreground.withValues(alpha: AppOpacity.logoFill),
-              borderRadius: AppRadius.all,
-              border: Border.all(
-                color: foreground.withValues(alpha: AppOpacity.logoBorder),
-                width: 1.5,
-              ),
-            ),
 
-            child: SvgPicture.asset(
-              "assets/images/sahayatra_logo.svg",
-              width: AppSizes.logo,
-              height: AppSizes.logo,
-              fit: BoxFit.contain,
-              colorFilter: ColorFilter.mode(
-                foreground,
-                BlendMode.srcIn,
-              ),
-            ),
+          Image(
+            image: AppAssets.logoImage,
+            width: AppSizes.logo,
+            height: AppSizes.logo,
+            fit: BoxFit.contain,
           ),
+
           const SizedBox(height: AppSpacing.xl),
           // Title
           Text(

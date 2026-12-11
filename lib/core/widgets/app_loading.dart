@@ -1,3 +1,4 @@
+import 'package:m3e_loading_indicator/m3e_loading_indicator.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AppLoading extends StatelessWidget {
@@ -19,5 +20,14 @@ class AppLoading extends StatelessWidget {
       strokeWidth: strokeWidth,
       color: color,
     );
+  }
+}
+
+class AppLoadingM3E extends StatelessWidget {
+  const AppLoadingM3E({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return M3ELoadingIndicator();
   }
 }

@@ -2,7 +2,16 @@ library;
 
 import 'package:material_ui/material_ui.dart';
 
-// Design tokens: the one place to change spacing, radius, sizes, opacity and motion.
+// Design tokens: the one place to change spacing, radius, sizes, opacity, motion and assets.
+
+abstract final class AppAssets {
+  static const String logo = 'assets/images/sahayatra_logo.svg';
+  static const String logoImg = 'assets/images/sahayatra_logo.png';
+  static const String logoLong = 'assets/images/sahayatra_logo_long.png';
+
+  static const AssetImage logoLongImage = AssetImage(logoLong);
+  static const AssetImage logoImage = AssetImage(logoImg);
+}
 
 // Spacing scale (4 dp grid).
 abstract final class AppSpacing {
@@ -39,7 +48,7 @@ abstract final class AppSizes {
   static const double iconStroke = 2;
 
   // App logo on the brand header.
-  static const double logo = 55;
+  static const double logo = 100;
 }
 
 abstract final class AppOpacity {

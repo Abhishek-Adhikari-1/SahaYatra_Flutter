@@ -34,7 +34,7 @@ class AppButton extends StatelessWidget {
                   width: 20,
                   height: 20,
                   child: AppLoading(
-                    strokeWidth: 2.5,
+                    strokeWidth: 3,
                   ),
                 ),
                 const SizedBox(width: 10),
