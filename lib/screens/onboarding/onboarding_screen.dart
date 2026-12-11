@@ -43,9 +43,12 @@ const _slides = <_OnboardingSlide>[
 ];
 
 class OnboardingScreen extends StatefulWidget {
-  const OnboardingScreen({super.key, this.onCompleted});
+  const OnboardingScreen({
+    super.key,
+    required this.onCompleted,
+  });
 
-  final VoidCallback? onCompleted;
+  final VoidCallback onCompleted;
 
   @override
   State<OnboardingScreen> createState() => _OnboardingScreenState();
@@ -59,7 +62,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   void _goNext() {
     if (_isLast) {
-      widget.onCompleted?.call();
+      widget.onCompleted();
       return;
     }
 
