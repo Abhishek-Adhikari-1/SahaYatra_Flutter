@@ -5,8 +5,13 @@ import 'package:sahayatra/core/widgets/app_onboarding_bottom_bar.dart';
 import 'package:sahayatra/core/widgets/app_onboarding_card.dart';
 import 'package:sahayatra/core/widgets/app_page_indicator.dart';
 
-class _Slide {
-  const _Slide(this.icon, this.badge, this.title, this.body);
+class _OnboardingSlide {
+  const _OnboardingSlide({
+    required this.icon,
+    required this.badge,
+    required this.title,
+    required this.body,
+  });
 
   final IconData icon;
   final IconData badge;
@@ -14,26 +19,26 @@ class _Slide {
   final String body;
 }
 
-const _slides = <_Slide>[
-  _Slide(
-    Icons.map_rounded,
-    Icons.directions_bus_filled_rounded,
-    "See the bus live",
-    "Follow your child's bus on the map with an accurate ETA to your pickup point.",
+const _slides = <_OnboardingSlide>[
+  _OnboardingSlide(
+    icon: Icons.map_rounded,
+    badge: Icons.directions_bus_filled_rounded,
+    title: "See the bus live",
+    body: "Follow your child's bus on the map with an accurate ETA to your pickup point.",
   ),
 
-  _Slide(
-    Icons.notifications_active_rounded,
-    Icons.check_circle_rounded,
-    "Know before it arrives",
-    "Get alerts when the bus is approaching, has arrived, your child boarded and reached school.",
+  _OnboardingSlide(
+    icon: Icons.notifications_active_rounded,
+    badge: Icons.check_circle_rounded,
+    title: "Know before it arrives",
+    body: "Get alerts when the bus is approaching, has arrived, your child boarded and reached school.",
   ),
 
-  _Slide(
-    Icons.shield_rounded,
-    Icons.lock_rounded,
-    "Private by design",
-    "You only see your own child's bus, and only while the trip is running.",
+  _OnboardingSlide(
+    icon: Icons.shield_rounded,
+    badge: Icons.lock_rounded,
+    title: "Private by design",
+    body: "You only see your own child's bus, and only while the trip is running.",
   ),
 ];
 
@@ -121,7 +126,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 class _SlideContent extends StatelessWidget {
   const _SlideContent({required this.slide});
 
-  final _Slide slide;
+  final _OnboardingSlide slide;
 
   @override
   Widget build(BuildContext context) {
