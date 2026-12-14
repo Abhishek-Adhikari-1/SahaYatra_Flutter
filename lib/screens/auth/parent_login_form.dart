@@ -83,7 +83,6 @@ class _ParentLoginFormState extends State<ParentLoginForm> {
             counterText: "",
             validator: compose([
               requiredText(message: "Mobile number can't be empty"),
-              digitsOnly(),
               phoneNumberValidator(),
             ]),
           ),
@@ -100,7 +99,7 @@ class _ParentLoginFormState extends State<ParentLoginForm> {
               validator: compose([
                 requiredText(message: "OTP can't be empty"),
                 digitsOnly(),
-                minLength(6),
+                exactLength(6),
               ]),
             ),
           ],

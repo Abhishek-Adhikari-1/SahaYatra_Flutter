@@ -2,8 +2,10 @@ typedef Validator = String? Function(String?);
 
 Validator compose(List<Validator> validators) {
   return (String? value) {
+    final text = _normalize(value);
+
     for (final vFunc in validators) {
-      final error = vFunc(value?.trim());
+      final error = vFunc(text);
 
       if (error != null) return error;
     }
@@ -12,9 +14,88 @@ Validator compose(List<Validator> validators) {
   };
 }
 
+String _normalize(String? value) => value?.trim() ?? "";
+
+Validator _rule(
+  bool Function(String) isValid,
+  String message,
+) {
+  return (String? value) {
+    final text = _normalize(value);
+
+    if (text.isEmpty) {
+      return null;
+    }
+
+    if (!isValid(text)) {
+      return message;
+    }
+
+    return null;
+  };
+}
+
+Validator _numberRule(
+  bool Function(double) isValid, {
+  required String message,
+  String invalidNumberMessage = "Enter a valid number",
+}) {
+  return (String? value) {
+    final text = _normalize(value);
+
+    if (text.isEmpty) return null;
+
+    final number = double.tryParse(text);
+
+    if (number == null || !number.isFinite) {
+      return invalidNumberMessage;
+    }
+
+    return isValid(number) ? null : message;
+  };
+}
+
+Validator matchesPattern(
+  RegExp pattern, {
+  String message = "Invalid format",
+}) {
+  return _rule(
+    (value) {
+      final match = pattern.matchAsPrefix(value);
+
+      return match != null && match.end == value.length;
+    },
+    message,
+  );
+}
+
+Validator startsWithAny(
+  List<String> prefixes, {
+  String? message,
+}) {
+  if (prefixes.isEmpty || prefixes.any((p) => p.isEmpty)) {
+    throw ArgumentError("Invalid prefixes");
+  }
+
+  final allowed = List<String>.unmodifiable(prefixes);
+
+  return _rule(
+    (value) => allowed.any(
+      (prefix) => value.startsWith(prefix),
+    ),
+    message ?? "Must start with ${allowed.join(' or ')}",
+  );
+}
+
+void _checkLength(int length) {
+  if (length < 0) {
+    throw ArgumentError("Length cannot be negative");
+  }
+}
+
 Validator requiredText({String message = "Field can't be empty"}) {
   return (String? value) {
-    if (value == null || value.isEmpty) {
+    if (_normalize(value).isEmpty) {
       return message;
     }
 
@@ -23,73 +104,70 @@ Validator requiredText({String message = "Field can't be empty"}) {
 }
 
 Validator minLength(int min, {String? message}) {
-  return (String? value) {
-    if (value == null || value.length < min) {
-      return message ?? "Can't be less than $min characters";
-    }
+  _checkLength(min);
 
-    return null;
-  };
+  return _rule(
+    (value) => value.length >= min,
+    message ?? "Can't be less than $min characters",
+  );
 }
 
 Validator maxLength(int max, {String? message}) {
-  return (String? value) {
-    if (value == null || value.length > max) {
-      return message ?? "Can't be more than $max characters";
-    }
+  _checkLength(max);
 
-    return null;
-  };
+  return _rule(
+    (value) => value.length <= max,
+    message ?? "Can't be more than $max characters",
+  );
+}
+
+Validator exactLength(int length, {String? message}) {
+  _checkLength(length);
+
+  return _rule(
+    (value) => value.length == length,
+    message ?? "Must be exactly $length characters",
+  );
 }
 
 Validator validNumber({String? message}) {
-  return (String? value) {
-    if (double.tryParse(value ?? "0") == null) {
-      return message ?? "Looks like it's not a number";
-    }
-
-    return null;
-  };
+  return _numberRule(
+    (number) => true,
+    message: message ?? "Looks like it's not a number",
+    invalidNumberMessage: message ?? "Looks like it's not a number",
+  );
 }
 
 Validator numberRange(num min, num max, {String? message}) {
-  return (String? value) {
-    final parseError = validNumber()(value);
-    if (parseError != null) return parseError;
+  if (!min.isFinite || !max.isFinite || min > max) {
+    throw ArgumentError("Invalid number range");
+  }
 
-    final number = double.parse(value!);
-
-    if (number < min || number > max) {
-      return message ?? "Number must be between $min and $max";
-    }
-
-    return null;
-  };
+  return _numberRule(
+    (number) => number >= min && number <= max,
+    message: message ?? "Number must be between $min and $max",
+  );
 }
 
 Validator digitsOnly({String? message}) {
-  return (String? value) {
-    if (value != null && !RegExp(r'^\d+$').hasMatch(value)) {
-      return message ?? "Looks like it's not a number";
-    }
-
-    return null;
-  };
+  return matchesPattern(
+    RegExp(r'[0-9]+'),
+    message: message ?? "Only digits are allowed",
+  );
 }
 
 Validator phoneNumberValidator({String? message}) {
-  return (String? value) {
-    final v = value?.trim();
-    if (v == null || v.isEmpty) return null;
-
-    if (!v.startsWith('97') && !v.startsWith('98')) {
-      return "Phone number must start with 97 or 9";
-    }
-
-    if (v.length < 10 || v.length > 10) {
-      return "Phone number must be 10 digits";
-    }
-
-    return null;
-  };
+  return compose([
+    digitsOnly(
+      message: message ?? "Phone number must contain only digits",
+    ),
+    exactLength(
+      10,
+      message: message ?? "Phone number must be 10 digits",
+    ),
+    startsWithAny(
+      ["97", "98"],
+      message: message ?? "Phone number must start with 97 or 98",
+    ),
+  ]);
 }
