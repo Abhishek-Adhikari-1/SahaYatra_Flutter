@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:sahayatra/core/router/app_route.dart';
 
 class ParentProfileScreen extends StatelessWidget {
   const ParentProfileScreen({super.key});
@@ -19,7 +20,7 @@ class ParentProfileScreen extends StatelessWidget {
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           TextButton(
-            onPressed: () => context.pushNamed('parentProfileEdit'),
+            onPressed: () => context.pushNamed(AppRoute.parentProfileEdit.name),
             child: const Text('Edit profile'),
           ),
         ],

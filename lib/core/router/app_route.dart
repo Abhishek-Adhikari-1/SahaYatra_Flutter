@@ -1,0 +1,32 @@
+final class AppRoute {
+  const AppRoute._({
+    required this.name,
+    required this.path,
+  });
+
+  final String name;
+  final String path;
+
+  static const splash = AppRoute._(name: 'splash', path: '/splash');
+  static const onboarding = AppRoute._(name: 'onboarding', path: '/onboarding');
+  static const login = AppRoute._(name: 'login', path: '/login');
+
+  static const parentHome = AppRoute._(name: 'parent', path: '/parent');
+  static const parentTrack = AppRoute._(
+    name: 'parentTrack',
+    path: '/parent/track',
+  );
+  static const parentAlerts = AppRoute._(
+    name: 'parentAlerts',
+    path: '/parent/alerts',
+  );
+  static const parentProfile = AppRoute._(
+    name: 'parentProfile',
+    path: '/parent/profile',
+  );
+
+  static const parentProfileEdit = AppRoute._(
+    name: 'parentProfileEdit',
+    path: '/edit',
+  );
+}
