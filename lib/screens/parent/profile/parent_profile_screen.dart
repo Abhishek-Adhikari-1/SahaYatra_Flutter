@@ -19,8 +19,8 @@ class ParentProfileScreen extends StatelessWidget {
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           TextButton(
-            onPressed: () => context.pushNamed('parentProfileDsfsf'),
-            child: const Text('Open login screen'),
+            onPressed: () => context.pushNamed('parentProfileEdit'),
+            child: const Text('Edit profile'),
           ),
         ],
       ),

@@ -5,9 +5,12 @@ import 'package:sahayatra/screens/onboarding/onboarding_screen.dart';
 import 'package:sahayatra/screens/parent/alerts/parent_alerts_screen.dart';
 import 'package:sahayatra/screens/parent/home/parent_home_screen.dart';
 import 'package:sahayatra/screens/parent/parent_shell.dart';
+import 'package:sahayatra/screens/parent/profile/edit_profile_screen.dart';
 import 'package:sahayatra/screens/parent/profile/parent_profile_screen.dart';
 import 'package:sahayatra/screens/parent/track/parent_track_screen.dart';
 import 'package:sahayatra/screens/splash/splash_screen.dart';
+
+final _rootNavigatorKey = GlobalKey<NavigatorState>();
 
 final _parentTabs = [
   (
@@ -55,12 +58,21 @@ final _parentTabs = [
         path: '/parent/profile',
         name: 'parentProfile',
         builder: (context, state) => const ParentProfileScreen(),
+        routes: [
+          GoRoute(
+            path: 'edit',
+            name: 'parentProfileEdit',
+            parentNavigatorKey: _rootNavigatorKey,
+            builder: (context, state) => const EditProfileScreen(),
+          ),
+        ],
       ),
     ],
   ),
 ];
 
 final appRouter = GoRouter(
+  navigatorKey: _rootNavigatorKey,
   initialLocation: '/splash',
   routes: [
     GoRoute(
