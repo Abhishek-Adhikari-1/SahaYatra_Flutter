@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ParentProfileScreen extends StatelessWidget {
@@ -10,9 +11,18 @@ class ParentProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Text(
-        "Parent $label Screen",
-        style: Theme.of(context).textTheme.headlineSmall,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            "Parent $label Screen",
+            style: Theme.of(context).textTheme.headlineSmall,
+          ),
+          TextButton(
+            onPressed: () => context.pushNamed('parentProfileDsfsf'),
+            child: const Text('Open login screen'),
+          ),
+        ],
       ),
     );
   }

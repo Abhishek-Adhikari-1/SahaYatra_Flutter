@@ -1,8 +1,64 @@
 import 'package:go_router/go_router.dart';
-import 'package:sahayatra/screens/onboarding/onboarding_screen.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sahayatra/screens/auth/login_screen.dart';
-import 'package:sahayatra/screens/splash/splash_screen.dart';
+import 'package:sahayatra/screens/onboarding/onboarding_screen.dart';
+import 'package:sahayatra/screens/parent/alerts/parent_alerts_screen.dart';
+import 'package:sahayatra/screens/parent/home/parent_home_screen.dart';
 import 'package:sahayatra/screens/parent/parent_shell.dart';
+import 'package:sahayatra/screens/parent/profile/parent_profile_screen.dart';
+import 'package:sahayatra/screens/parent/track/parent_track_screen.dart';
+import 'package:sahayatra/screens/splash/splash_screen.dart';
+
+final _parentTabs = [
+  (
+    label: ParentHomeScreen.label,
+    icon: ParentHomeScreen.icon,
+    selectedIcon: ParentHomeScreen.selectedIcon,
+    routes: [
+      GoRoute(
+        path: '/parent',
+        name: 'parent',
+        builder: (context, state) => const ParentHomeScreen(),
+      ),
+    ],
+  ),
+  (
+    label: ParentTrackScreen.label,
+    icon: ParentTrackScreen.icon,
+    selectedIcon: ParentTrackScreen.selectedIcon,
+    routes: [
+      GoRoute(
+        path: '/parent/track',
+        name: 'parentTrack',
+        builder: (context, state) => const ParentTrackScreen(),
+      ),
+    ],
+  ),
+  (
+    label: ParentAlertsScreen.label,
+    icon: ParentAlertsScreen.icon,
+    selectedIcon: ParentAlertsScreen.selectedIcon,
+    routes: [
+      GoRoute(
+        path: '/parent/alerts',
+        name: 'parentAlerts',
+        builder: (context, state) => const ParentAlertsScreen(),
+      ),
+    ],
+  ),
+  (
+    label: ParentProfileScreen.label,
+    icon: ParentProfileScreen.icon,
+    selectedIcon: ParentProfileScreen.selectedIcon,
+    routes: [
+      GoRoute(
+        path: '/parent/profile',
+        name: 'parentProfile',
+        builder: (context, state) => const ParentProfileScreen(),
+      ),
+    ],
+  ),
+];
 
 final appRouter = GoRouter(
   initialLocation: '/splash',
@@ -26,10 +82,22 @@ final appRouter = GoRouter(
       name: 'login',
       builder: (context, state) => const LoginScreen(),
     ),
-    GoRoute(
-      path: '/parent',
-      name: 'parent',
-      builder: (context, state) => const ParentShell(),
+
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, navigationShell) => ParentShell(
+        navigationShell: navigationShell,
+        destinations: [
+          for (final tab in _parentTabs)
+            NavigationDestination(
+              icon: Icon(tab.icon),
+              selectedIcon: Icon(tab.selectedIcon),
+              label: tab.label,
+            ),
+        ],
+      ),
+      branches: [
+        for (final tab in _parentTabs) StatefulShellBranch(routes: tab.routes),
+      ],
     ),
   ],
 );
