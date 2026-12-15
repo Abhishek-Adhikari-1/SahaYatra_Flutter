@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sahayatra/core/theme/app_tokens.dart';
 import 'package:sahayatra/core/utils/validators.dart';
@@ -54,7 +55,7 @@ class _ParentLoginFormState extends State<ParentLoginForm> {
     await Future.delayed(const Duration(seconds: 2));
     if (mounted) {
       setState(() => _isLoading = false);
-      // TODO: Navigate on success
+      context.goNamed('parent');
     }
   }
 

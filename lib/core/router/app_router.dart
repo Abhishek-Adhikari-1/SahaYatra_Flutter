@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:sahayatra/screens/onboarding/onboarding_screen.dart';
 import 'package:sahayatra/screens/auth/login_screen.dart';
 import 'package:sahayatra/screens/splash/splash_screen.dart';
+import 'package:sahayatra/screens/parent/parent_shell.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/splash',
@@ -24,6 +25,11 @@ final appRouter = GoRouter(
       path: '/login',
       name: 'login',
       builder: (context, state) => const LoginScreen(),
+    ),
+    GoRoute(
+      path: '/parent',
+      name: 'parent',
+      builder: (context, state) => const ParentShell(),
     ),
   ],
 );
