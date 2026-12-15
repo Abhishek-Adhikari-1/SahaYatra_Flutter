@@ -34,7 +34,7 @@ class _LoginStateFulFormState extends State<_LoginStateFulForm> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         // Header
-        _Hero(),
+        const _Hero(),
 
         // Body section
         Padding(
@@ -99,7 +99,7 @@ class _Hero extends StatelessWidget {
         children: [
           const SizedBox(height: 25),
 
-          Image(
+          const Image(
             image: AppAssets.logoImage,
             width: AppSizes.logo,
             height: AppSizes.logo,

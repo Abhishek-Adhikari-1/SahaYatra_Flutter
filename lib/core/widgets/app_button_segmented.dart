@@ -26,7 +26,7 @@ class AppButtonSegmented<T> extends StatelessWidget {
       onSelectionChanged: onSelectionChanged,
       showSelectedIcon: showSelectedIcon,
       multiSelectionEnabled: multiSelectionEnabled,
-      style: ButtonStyle(
+      style: const ButtonStyle(
         shape: WidgetStatePropertyAll<OutlinedBorder>(
           RoundedRectangleBorder(
             borderRadius: AppRadius.all,

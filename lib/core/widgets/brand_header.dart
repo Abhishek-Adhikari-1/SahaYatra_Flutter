@@ -21,7 +21,7 @@ class BrandHeader extends StatelessWidget {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final background = dark ? colors.primaryContainer : colors.primary;
     final foreground = dark ? colors.onPrimaryContainer : colors.onPrimary;
-    final corners = BorderRadius.vertical(bottom: Radius.circular(24));
+    final corners = const BorderRadius.vertical(bottom: Radius.circular(24));
 
     return DecoratedBox(
       decoration: BoxDecoration(

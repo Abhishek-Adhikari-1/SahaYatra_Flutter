@@ -28,6 +28,6 @@ class AppLoadingM3E extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return M3ELoadingIndicator();
+    return const M3ELoadingIndicator();
   }
 }
