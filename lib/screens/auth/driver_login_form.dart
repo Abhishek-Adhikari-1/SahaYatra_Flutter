@@ -1,4 +1,6 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:sahayatra/core/router/app_route.dart';
 import 'package:sahayatra/core/utils/validators.dart';
 import 'package:sahayatra/core/widgets/app_button.dart';
 import 'package:sahayatra/core/widgets/app_text_field.dart';
@@ -34,9 +36,12 @@ class _DriverLoginFormState extends State<DriverLoginForm> {
 
     // TODO: login API call
     await Future.delayed(const Duration(seconds: 2));
-    if (mounted) {
-      setState(() => _isLoading = false);
-    }
+
+    if (!mounted) return;
+
+    setState(() => _isLoading = false);
+
+    context.goNamed(AppRoute.driverHome.name);
   }
 
   @override

@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sahayatra/core/router/app_route.dart';
+import 'package:sahayatra/core/router/routes/driver_routes.dart';
 import 'package:sahayatra/core/router/routes/parent_routes.dart';
 import 'package:sahayatra/screens/auth/login_screen.dart';
 import 'package:sahayatra/screens/onboarding/onboarding_screen.dart';
@@ -36,5 +37,7 @@ final appRouter = GoRouter(
     ),
 
     parentRoutes(_rootNavigatorKey),
+
+    driverRoutes(_rootNavigatorKey),
   ],
 );

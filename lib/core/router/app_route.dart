@@ -32,4 +32,24 @@ final class AppRoute {
     name: 'parentProfileEdit',
     path: '/edit',
   );
+
+  static const driverHome = AppRoute._(
+    name: 'driverHome',
+    path: '/driver',
+  );
+
+  static const driverStudents = AppRoute._(
+    name: 'driverStudents',
+    path: '/driver/students',
+  );
+
+  static const driverRoute = AppRoute._(
+    name: 'driverRoute',
+    path: '/driver/route',
+  );
+
+  static const driverProfile = AppRoute._(
+    name: 'driverProfile',
+    path: '/driver/profile',
+  );
 }
