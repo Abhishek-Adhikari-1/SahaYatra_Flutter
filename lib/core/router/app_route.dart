@@ -11,7 +11,10 @@ final class AppRoute {
   static const onboarding = AppRoute._(name: 'onboarding', path: '/onboarding');
   static const login = AppRoute._(name: 'login', path: '/login');
 
-  static const parentHome = AppRoute._(name: 'parent', path: '/parent');
+  static const parentHome = AppRoute._(
+    name: 'parent',
+    path: '/parent/home',
+  );
   static const parentTrack = AppRoute._(
     name: 'parentTrack',
     path: '/parent/track',

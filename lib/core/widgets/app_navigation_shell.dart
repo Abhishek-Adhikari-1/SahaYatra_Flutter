@@ -1,8 +1,8 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-class ParentShell extends StatelessWidget {
-  const ParentShell({
+class AppNavigationShell extends StatelessWidget {
+  const AppNavigationShell({
     super.key,
     required this.navigationShell,
     required this.destinations,
@@ -24,9 +24,13 @@ class ParentShell extends StatelessWidget {
       canPop: navigationShell.currentIndex == 0,
       onPopInvokedWithResult: (didPop, result) {
         if (!didPop && navigationShell.currentIndex != 0) {
-          navigationShell.goBranch(0, initialLocation: true);
+          navigationShell.goBranch(
+            0,
+            initialLocation: true,
+          );
         }
       },
+
       child: Scaffold(
         body: navigationShell,
         bottomNavigationBar: NavigationBar(

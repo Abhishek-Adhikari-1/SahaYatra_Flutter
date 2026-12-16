@@ -1,11 +1,11 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sahayatra/core/router/app_route.dart';
+import 'package:sahayatra/core/widgets/app_navigation_shell.dart';
 import 'package:sahayatra/screens/auth/login_screen.dart';
 import 'package:sahayatra/screens/onboarding/onboarding_screen.dart';
 import 'package:sahayatra/screens/parent/alerts/parent_alerts_screen.dart';
 import 'package:sahayatra/screens/parent/home/parent_home_screen.dart';
-import 'package:sahayatra/screens/parent/parent_shell.dart';
 import 'package:sahayatra/screens/parent/profile/edit_profile_screen.dart';
 import 'package:sahayatra/screens/parent/profile/parent_profile_screen.dart';
 import 'package:sahayatra/screens/parent/track/parent_track_screen.dart';
@@ -108,7 +108,7 @@ final appRouter = GoRouter(
     ),
 
     StatefulShellRoute.indexedStack(
-      builder: (context, state, navigationShell) => ParentShell(
+      builder: (context, state, navigationShell) => AppNavigationShell(
         navigationShell: navigationShell,
         destinations: [
           for (final tab in _parentTabs)
