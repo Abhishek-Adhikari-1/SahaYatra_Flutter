@@ -11,9 +11,9 @@ import 'package:sahayatra/screens/parent/track/parent_track_screen.dart';
 StatefulShellRoute parentRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
   final parentTabs = [
     (
-      label: ParentHomeScreen.label,
-      icon: ParentHomeScreen.icon,
-      selectedIcon: ParentHomeScreen.selectedIcon,
+      label: "Home",
+      icon: Icons.home_outlined,
+      selectedIcon: Icons.home_rounded,
 
       routes: [
         GoRoute(
@@ -25,9 +25,9 @@ StatefulShellRoute parentRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
     ),
 
     (
-      label: ParentTrackScreen.label,
-      icon: ParentTrackScreen.icon,
-      selectedIcon: ParentTrackScreen.selectedIcon,
+      label: "Track",
+      icon: Icons.location_on_outlined,
+      selectedIcon: Icons.location_on_rounded,
 
       routes: [
         GoRoute(
@@ -39,9 +39,9 @@ StatefulShellRoute parentRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
     ),
 
     (
-      label: ParentAlertsScreen.label,
-      icon: ParentAlertsScreen.icon,
-      selectedIcon: ParentAlertsScreen.selectedIcon,
+      label: "Alerts",
+      icon: Icons.notifications_outlined,
+      selectedIcon: Icons.notifications_rounded,
 
       routes: [
         GoRoute(
@@ -53,9 +53,9 @@ StatefulShellRoute parentRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
     ),
 
     (
-      label: ParentProfileScreen.label,
-      icon: ParentProfileScreen.icon,
-      selectedIcon: ParentProfileScreen.selectedIcon,
+      label: "Profile",
+      icon: Icons.person_outline_rounded,
+      selectedIcon: Icons.person_rounded,
 
       routes: [
         GoRoute(

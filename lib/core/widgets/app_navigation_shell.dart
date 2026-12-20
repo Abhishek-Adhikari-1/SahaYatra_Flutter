@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:sahayatra/core/theme/app_tokens.dart';
 
 class AppNavigationShell extends StatelessWidget {
   const AppNavigationShell({
@@ -37,6 +38,8 @@ class AppNavigationShell extends StatelessWidget {
           selectedIndex: navigationShell.currentIndex,
           onDestinationSelected: _onDestinationSelected,
           destinations: destinations,
+          animationDuration: AppDurations.mediumAnimation,
+          labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         ),
       ),
     );

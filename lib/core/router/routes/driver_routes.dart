@@ -10,9 +10,10 @@ import 'package:sahayatra/screens/driver/students/driver_students_screen.dart';
 StatefulShellRoute driverRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
   final driverTabs = [
     (
-      label: DriverHomeScreen.label,
-      icon: DriverHomeScreen.icon,
-      selectedIcon: DriverHomeScreen.selectedIcon,
+      label: "Home",
+      icon: Icons.home_outlined,
+      selectedIcon: Icons.home_rounded,
+
       routes: [
         GoRoute(
           path: AppRoute.driverHome.path,
@@ -23,9 +24,10 @@ StatefulShellRoute driverRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
     ),
 
     (
-      label: DriverStudentsScreen.label,
-      icon: DriverStudentsScreen.icon,
-      selectedIcon: DriverStudentsScreen.selectedIcon,
+      label: "Students",
+      icon: Icons.groups_outlined,
+      selectedIcon: Icons.groups_rounded,
+
       routes: [
         GoRoute(
           path: AppRoute.driverStudents.path,
@@ -36,9 +38,10 @@ StatefulShellRoute driverRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
     ),
 
     (
-      label: DriverRouteScreen.label,
-      icon: DriverRouteScreen.icon,
-      selectedIcon: DriverRouteScreen.selectedIcon,
+      label: "Route",
+      icon: Icons.route_outlined,
+      selectedIcon: Icons.route_rounded,
+
       routes: [
         GoRoute(
           path: AppRoute.driverRoute.path,
@@ -49,9 +52,10 @@ StatefulShellRoute driverRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
     ),
 
     (
-      label: DriverProfileScreen.label,
-      icon: DriverProfileScreen.icon,
-      selectedIcon: DriverProfileScreen.selectedIcon,
+      label: "Profile",
+      icon: Icons.person_outline_rounded,
+      selectedIcon: Icons.person_rounded,
+
       routes: [
         GoRoute(
           path: AppRoute.driverProfile.path,
@@ -74,6 +78,7 @@ StatefulShellRoute driverRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
           ),
       ],
     ),
+
     branches: [
       for (final tab in driverTabs) StatefulShellBranch(routes: tab.routes),
     ],

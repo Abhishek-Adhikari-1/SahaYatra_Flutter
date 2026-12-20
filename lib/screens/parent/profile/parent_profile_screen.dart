@@ -5,10 +5,6 @@ import 'package:sahayatra/core/router/app_route.dart';
 class ParentProfileScreen extends StatelessWidget {
   const ParentProfileScreen({super.key});
 
-  static const label = "Profile";
-  static const icon = Icons.person_outline_rounded;
-  static const selectedIcon = Icons.person_rounded;
-
   @override
   Widget build(BuildContext context) {
     return Center(
@@ -16,7 +12,7 @@ class ParentProfileScreen extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            "Parent $label Screen",
+            "Parent Profile Screen",
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           TextButton(

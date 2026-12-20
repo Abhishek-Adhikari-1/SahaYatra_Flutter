@@ -72,4 +72,6 @@ abstract final class AppDurations {
 
   static const splashEntrance = Duration(milliseconds: 700);
   static const splashHold = Duration(milliseconds: 2000);
+
+  static const mediumAnimation = Duration(milliseconds: 350);
 }
