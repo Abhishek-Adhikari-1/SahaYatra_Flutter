@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:iconsax_latest/iconsax_latest.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sahayatra/core/router/app_route.dart';
 import 'package:sahayatra/core/widgets/app_navigation_shell.dart';
@@ -12,8 +13,8 @@ StatefulShellRoute parentRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
   final parentTabs = [
     (
       label: "Home",
-      icon: Icons.home_outlined,
-      selectedIcon: Icons.home_rounded,
+      icon: Iconsax.home,
+      selectedIcon: Iconsax.homeStyle3,
 
       routes: [
         GoRoute(
@@ -26,8 +27,8 @@ StatefulShellRoute parentRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
 
     (
       label: "Track",
-      icon: Icons.location_on_outlined,
-      selectedIcon: Icons.location_on_rounded,
+      icon: Iconsax.location,
+      selectedIcon: Iconsax.locationStyle3,
 
       routes: [
         GoRoute(
@@ -40,8 +41,8 @@ StatefulShellRoute parentRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
 
     (
       label: "Alerts",
-      icon: Icons.notifications_outlined,
-      selectedIcon: Icons.notifications_rounded,
+      icon: Iconsax.notificationStyle4,
+      selectedIcon: Iconsax.notificationStyle1,
 
       routes: [
         GoRoute(
@@ -54,8 +55,8 @@ StatefulShellRoute parentRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
 
     (
       label: "Profile",
-      icon: Icons.person_outline_rounded,
-      selectedIcon: Icons.person_rounded,
+      icon: Iconsax.profileStyle2,
+      selectedIcon: Iconsax.profile,
 
       routes: [
         GoRoute(

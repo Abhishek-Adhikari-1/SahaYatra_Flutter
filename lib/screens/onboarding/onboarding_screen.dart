@@ -1,3 +1,4 @@
+import 'package:iconsax_latest/iconsax_latest.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sahayatra/core/theme/app_tokens.dart';
 import 'package:sahayatra/core/widgets/app_button.dart';
@@ -21,22 +22,22 @@ class _OnboardingSlide {
 
 const _slides = <_OnboardingSlide>[
   _OnboardingSlide(
-    icon: Icons.map_rounded,
-    badge: Icons.directions_bus_filled_rounded,
+    icon: Iconsax.mapStyle3,
+    badge: Iconsax.busStyle1,
     title: "See the bus live",
     body: "Follow your child's bus on the map with an accurate ETA to your pickup point.",
   ),
 
   _OnboardingSlide(
-    icon: Icons.notifications_active_rounded,
-    badge: Icons.check_circle_rounded,
+    icon: Iconsax.notification2Style2,
+    badge: Iconsax.tickCircle,
     title: "Know before it arrives",
     body: "Get alerts when the bus is approaching, has arrived, your child boarded and reached school.",
   ),
 
   _OnboardingSlide(
-    icon: Icons.shield_rounded,
-    badge: Icons.lock_rounded,
+    icon: Iconsax.securityStyle3,
+    badge: Iconsax.padlockStyle5,
     title: "Private by design",
     body: "You only see your own child's bus, and only while the trip is running.",
   ),

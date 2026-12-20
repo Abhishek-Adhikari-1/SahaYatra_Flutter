@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:iconsax_latest/iconsax_latest.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sahayatra/core/router/app_route.dart';
 import 'package:sahayatra/core/widgets/app_navigation_shell.dart';
@@ -11,8 +12,8 @@ StatefulShellRoute driverRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
   final driverTabs = [
     (
       label: "Home",
-      icon: Icons.home_outlined,
-      selectedIcon: Icons.home_rounded,
+      icon: Iconsax.home,
+      selectedIcon: Iconsax.homeStyle3,
 
       routes: [
         GoRoute(
@@ -25,8 +26,8 @@ StatefulShellRoute driverRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
 
     (
       label: "Students",
-      icon: Icons.groups_outlined,
-      selectedIcon: Icons.groups_rounded,
+      icon: Iconsax.profile2userStyle2,
+      selectedIcon: Iconsax.profile2userStyle1,
 
       routes: [
         GoRoute(
@@ -39,8 +40,8 @@ StatefulShellRoute driverRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
 
     (
       label: "Route",
-      icon: Icons.route_outlined,
-      selectedIcon: Icons.route_rounded,
+      icon: Iconsax.routingStyle2,
+      selectedIcon: Iconsax.routingStyle3,
 
       routes: [
         GoRoute(
@@ -53,8 +54,8 @@ StatefulShellRoute driverRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
 
     (
       label: "Profile",
-      icon: Icons.person_outline_rounded,
-      selectedIcon: Icons.person_rounded,
+      icon: Iconsax.profileStyle2,
+      selectedIcon: Iconsax.profile,
 
       routes: [
         GoRoute(

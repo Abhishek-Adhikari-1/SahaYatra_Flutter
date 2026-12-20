@@ -1,3 +1,4 @@
+import 'package:iconsax_latest/iconsax.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sahayatra/screens/auth/driver_login_form.dart';
 import 'package:sahayatra/screens/auth/parent_login_form.dart';
@@ -48,12 +49,12 @@ class _LoginStateFulFormState extends State<_LoginStateFulForm> {
                   ButtonSegment(
                     value: Role.parent,
                     label: Text('Parent'),
-                    icon: Icon(Icons.family_restroom),
+                    icon: Icon(Iconsax.peopleStyle5),
                   ),
                   ButtonSegment(
                     value: Role.driver,
                     label: Text('Driver'),
-                    icon: Icon(Icons.directions_bus),
+                    icon: Icon(Iconsax.busStyle4),
                   ),
                 ],
                 selected: {_role},
@@ -89,10 +90,10 @@ class _Hero extends StatelessWidget {
     return BrandHeader(
       padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
       glyphs: const [
-        (Icons.directions_bus_rounded, Alignment(0.95, -0.55), 112, 0.18),
-        (Icons.location_on_rounded, Alignment(-0.9, -0.7), 72, -0.2),
-        (Icons.route_rounded, Alignment(-0.75, 0.85), 88, 0.1),
-        (Icons.school_rounded, Alignment(0.7, 0.9), 64, -0.12),
+        (Iconsax.busStyle4, Alignment(0.95, -0.55), 112, 0.18),
+        (Iconsax.locationStyle3, Alignment(-0.9, -0.7), 72, -0.2),
+        (Iconsax.hierarchyStyle4, Alignment(-0.75, 0.85), 88, 0.1),
+        (Iconsax.cpuChargeStyle3, Alignment(0.7, 0.9), 64, -0.12),
       ],
       builder: (context, foreground) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
