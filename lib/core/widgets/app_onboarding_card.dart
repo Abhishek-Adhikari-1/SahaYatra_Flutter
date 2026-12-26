@@ -9,8 +9,8 @@ class AppOnboardingCard extends StatelessWidget {
     this.size = 220,
   });
 
-  final IconData icon;
-  final IconData badge;
+  final Widget icon;
+  final Widget badge;
   final double size;
 
   @override
@@ -47,10 +47,9 @@ class AppOnboardingCard extends StatelessWidget {
               ],
             ),
             alignment: Alignment.center,
-            child: Icon(
-              icon,
-              size: 72,
-              color: colors.primary,
+            child: IconTheme.merge(
+              data: IconThemeData(size: 72, color: colors.primary),
+              child: icon,
             ),
           ),
 
@@ -71,7 +70,7 @@ class AppOnboardingCard extends StatelessWidget {
 class _BadgeCard extends StatelessWidget {
   const _BadgeCard({required this.badge, required this.colors});
 
-  final IconData badge;
+  final Widget badge;
   final ColorScheme colors;
 
   @override
@@ -97,10 +96,9 @@ class _BadgeCard extends StatelessWidget {
         ],
       ),
 
-      child: Icon(
-        badge,
-        size: 26,
-        color: colors.primary,
+      child: IconTheme.merge(
+        data: IconThemeData(size: 26, color: colors.primary),
+        child: badge,
       ),
     );
   }

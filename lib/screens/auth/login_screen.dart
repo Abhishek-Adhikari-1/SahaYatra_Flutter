@@ -1,9 +1,9 @@
-import 'package:iconsax_latest/iconsax.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sahayatra/screens/auth/driver_login_form.dart';
 import 'package:sahayatra/screens/auth/parent_login_form.dart';
 import 'package:sahayatra/core/widgets/app_button_segmented.dart';
 import 'package:sahayatra/core/widgets/brand_header.dart';
+import 'package:sahayatra/core/theme/app_icons.dart';
 import 'package:sahayatra/core/theme/app_tokens.dart';
 
 enum Role { parent, driver }
@@ -49,12 +49,12 @@ class _LoginStateFulFormState extends State<_LoginStateFulForm> {
                   ButtonSegment(
                     value: Role.parent,
                     label: Text('Parent'),
-                    icon: Icon(Iconsax.peopleStyle5),
+                    icon: AppIcons.parent,
                   ),
                   ButtonSegment(
                     value: Role.driver,
                     label: Text('Driver'),
-                    icon: Icon(Iconsax.busStyle4),
+                    icon: AppIcons.bus,
                   ),
                 ],
                 selected: {_role},
@@ -90,10 +90,10 @@ class _Hero extends StatelessWidget {
     return BrandHeader(
       padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
       glyphs: const [
-        (Iconsax.busStyle4, Alignment(0.95, -0.55), 112, 0.18),
-        (Iconsax.locationStyle3, Alignment(-0.9, -0.7), 72, -0.2),
-        (Iconsax.hierarchyStyle4, Alignment(-0.75, 0.85), 88, 0.1),
-        (Iconsax.cpuChargeStyle3, Alignment(0.7, 0.9), 64, -0.12),
+        (AppIcons.bus, Alignment(0.95, -0.55), 112, 0.18),
+        (AppIcons.location, Alignment(-0.9, -0.7), 72, -0.2),
+        (AppIcons.hierarchy, Alignment(-0.75, 0.85), 88, 0.1),
+        (AppIcons.cpuCharge, Alignment(0.7, 0.9), 64, -0.12),
       ],
       builder: (context, foreground) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,

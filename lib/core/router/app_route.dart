@@ -12,7 +12,7 @@ final class AppRoute {
   static const login = AppRoute._(name: 'login', path: '/login');
 
   static const parentHome = AppRoute._(
-    name: 'parent',
+    name: 'parentHome',
     path: '/parent/home',
   );
   static const parentTrack = AppRoute._(
@@ -30,12 +30,12 @@ final class AppRoute {
 
   static const parentProfileEdit = AppRoute._(
     name: 'parentProfileEdit',
-    path: '/edit',
+    path: 'edit',
   );
 
   static const driverHome = AppRoute._(
     name: 'driverHome',
-    path: '/driver',
+    path: '/driver/home',
   );
 
   static const driverStudents = AppRoute._(

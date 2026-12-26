@@ -1,7 +1,7 @@
 import 'package:go_router/go_router.dart';
-import 'package:iconsax_latest/iconsax_latest.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sahayatra/core/router/app_route.dart';
+import 'package:sahayatra/core/theme/app_icons.dart';
 import 'package:sahayatra/core/widgets/app_navigation_shell.dart';
 import 'package:sahayatra/screens/parent/alerts/parent_alerts_screen.dart';
 import 'package:sahayatra/screens/parent/home/parent_home_screen.dart';
@@ -13,8 +13,8 @@ StatefulShellRoute parentRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
   final parentTabs = [
     (
       label: "Home",
-      icon: Iconsax.home,
-      selectedIcon: Iconsax.homeStyle3,
+      icon: AppIcons.home,
+      selectedIcon: AppIcons.homeSelected,
 
       routes: [
         GoRoute(
@@ -27,8 +27,8 @@ StatefulShellRoute parentRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
 
     (
       label: "Track",
-      icon: Iconsax.location,
-      selectedIcon: Iconsax.locationStyle3,
+      icon: AppIcons.track,
+      selectedIcon: AppIcons.trackSelected,
 
       routes: [
         GoRoute(
@@ -41,8 +41,8 @@ StatefulShellRoute parentRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
 
     (
       label: "Alerts",
-      icon: Iconsax.notificationStyle4,
-      selectedIcon: Iconsax.notificationStyle1,
+      icon: AppIcons.alerts,
+      selectedIcon: AppIcons.alertsSelected,
 
       routes: [
         GoRoute(
@@ -55,8 +55,8 @@ StatefulShellRoute parentRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
 
     (
       label: "Profile",
-      icon: Iconsax.profileStyle2,
-      selectedIcon: Iconsax.profile,
+      icon: AppIcons.profile,
+      selectedIcon: AppIcons.profileSelected,
 
       routes: [
         GoRoute(
@@ -83,8 +83,8 @@ StatefulShellRoute parentRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
       destinations: [
         for (final tab in parentTabs)
           NavigationDestination(
-            icon: Icon(tab.icon),
-            selectedIcon: Icon(tab.selectedIcon),
+            icon: tab.icon,
+            selectedIcon: tab.selectedIcon,
             label: tab.label,
           ),
       ],

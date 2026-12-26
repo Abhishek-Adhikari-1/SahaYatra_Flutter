@@ -13,7 +13,7 @@ class BrandHeader extends StatelessWidget {
   final Widget Function(BuildContext context, Color foreground) builder;
 
   // Static background icons: [icon, alignment, size, angle]
-  final List<(IconData, Alignment, double, double)> glyphs;
+  final List<(Widget, Alignment, double, double)> glyphs;
 
   @override
   Widget build(BuildContext context) {
@@ -44,12 +44,14 @@ class BrandHeader extends StatelessWidget {
                             alignment: alignment,
                             child: Transform.rotate(
                               angle: angle,
-                              child: Icon(
-                                icon,
-                                size: size,
-                                color: foreground.withValues(
-                                  alpha: AppOpacity.headerGlyph,
+                              child: IconTheme.merge(
+                                data: IconThemeData(
+                                  size: size,
+                                  color: foreground.withValues(
+                                    alpha: AppOpacity.headerGlyph,
+                                  ),
                                 ),
+                                child: icon,
                               ),
                             ),
                           ),
