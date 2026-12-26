@@ -10,7 +10,14 @@ class ParentHomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final background = Color.alphaBlend(
+      scheme.primary.withValues(alpha: 0.03),
+      scheme.surface,
+    );
+
     return Scaffold(
+      backgroundColor: background,
       appBar: AppBar(
         automaticallyImplyLeading: false,
         centerTitle: false,
@@ -20,6 +27,8 @@ class ParentHomeScreen extends StatelessWidget {
           width: 144,
           semanticLabel: 'SahaYatra',
         ),
+
+        backgroundColor: background,
 
         actions: [
           Padding(
@@ -31,6 +40,7 @@ class ParentHomeScreen extends StatelessWidget {
           ),
         ],
       ),
+
       body: const SafeArea(
         top: false,
         child: SingleChildScrollView(
