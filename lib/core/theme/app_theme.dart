@@ -7,6 +7,8 @@ abstract final class AppPalette {
 }
 
 abstract final class AppTheme {
+  static const _fontFamily = 'Figtree';
+
   static ThemeData get lightTheme => _build(Brightness.light);
   static ThemeData get darkTheme => _build(Brightness.dark);
 
@@ -24,6 +26,7 @@ abstract final class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
+      fontFamily: _fontFamily,
       brightness: brightness,
       colorScheme: scheme,
 
@@ -63,6 +66,7 @@ abstract final class AppTheme {
           return TextStyle(
             color: selected ? scheme.primary : scheme.onSurfaceVariant,
             fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+            fontFamily: _fontFamily,
             fontSize: 12,
           );
         }),
