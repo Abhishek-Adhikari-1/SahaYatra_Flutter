@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sahayatra/core/router/app_route.dart';
 import 'package:sahayatra/core/theme/app_icons.dart';
 import 'package:sahayatra/core/theme/app_tokens.dart';
+import 'package:sahayatra/screens/parent/home/_widgets/child_info_card.dart';
 import 'package:sahayatra/screens/parent/home/_widgets/parent_home_header.dart';
 
 class ParentHomeScreen extends StatelessWidget {
@@ -47,7 +48,22 @@ class ParentHomeScreen extends StatelessWidget {
           padding: EdgeInsets.symmetric(
             horizontal: AppSpacing.page,
           ),
-          child: ParentHomeHeader(firstName: 'Abhishek'),
+          child: Column(
+            children: [
+              ParentHomeHeader(firstName: 'Abhishek'),
+
+              SizedBox(height: AppSpacing.lg),
+
+              ChildInfoCard(
+                name: 'Bishrut Dhwoju',
+                grade: 7,
+                section: 'A',
+                school: 'Sunrise Academy',
+              ),
+
+              SizedBox(height: AppSpacing.lg),
+            ],
+          ),
         ),
       ),
     );

@@ -23,26 +23,40 @@ abstract final class AppTheme {
     const buttonShape = WidgetStatePropertyAll<OutlinedBorder>(
       RoundedRectangleBorder(borderRadius: AppRadius.all),
     );
+    final pressColor = scheme.primary.withValues(alpha: 0.05);
+    final pressOverlay = WidgetStateProperty.resolveWith<Color?>(
+      (states) => states.contains(WidgetState.pressed) ? pressColor : null,
+    );
+    final pressStyle = ButtonStyle(overlayColor: pressOverlay);
 
     return ThemeData(
       useMaterial3: true,
       fontFamily: _fontFamily,
       brightness: brightness,
       colorScheme: scheme,
+      splashColor: pressColor,
+      highlightColor: scheme.primary.withValues(alpha: 0.04),
 
       actionIconTheme: ActionIconThemeData(
         backButtonIconBuilder: (context) => AppIcons.back,
       ),
 
-      filledButtonTheme: const FilledButtonThemeData(
+      textButtonTheme: TextButtonThemeData(style: pressStyle),
+      iconButtonTheme: IconButtonThemeData(style: pressStyle),
+      filledButtonTheme: FilledButtonThemeData(
         style: ButtonStyle(
-          minimumSize: WidgetStatePropertyAll(Size(160, 50)),
+          minimumSize: const WidgetStatePropertyAll(Size(160, 50)),
           shape: buttonShape,
+          overlayColor: WidgetStateProperty.resolveWith<Color?>(
+            (states) => states.contains(WidgetState.pressed)
+                ? scheme.primaryContainer.withValues(alpha: 0.12)
+                : null,
+          ),
         ),
       ),
 
-      segmentedButtonTheme: const SegmentedButtonThemeData(
-        style: ButtonStyle(shape: buttonShape),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: pressStyle.copyWith(shape: buttonShape),
       ),
 
       inputDecorationTheme: const InputDecorationThemeData(
@@ -50,8 +64,9 @@ abstract final class AppTheme {
       ),
 
       navigationBarTheme: NavigationBarThemeData(
+        overlayColor: pressOverlay,
         backgroundColor: brightness == Brightness.light
-            ? scheme.surfaceContainerLowest
+            ? scheme.primary.withValues(alpha: 0.06)
             : scheme.surfaceContainer,
         indicatorColor: scheme.primaryContainer,
         iconTheme: WidgetStateProperty.resolveWith(
