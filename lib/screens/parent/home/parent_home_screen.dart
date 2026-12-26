@@ -1,14 +1,63 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:sahayatra/core/router/app_route.dart';
+import 'package:sahayatra/core/theme/app_icons.dart';
+import 'package:sahayatra/core/theme/app_tokens.dart';
 
 class ParentHomeScreen extends StatelessWidget {
   const ParentHomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Text(
-        "Parent Home Screen",
-        style: Theme.of(context).textTheme.headlineSmall,
+    return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        centerTitle: false,
+        titleSpacing: AppSpacing.page,
+        title: const Image(
+          image: AppAssets.logoLongImage,
+          width: 144,
+          semanticLabel: 'SahaYatra',
+        ),
+
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: AppSpacing.page),
+            child: _NotificationButton(
+              count: 2,
+              onPressed: () => context.goNamed(AppRoute.parentAlerts.name),
+            ),
+          ),
+        ],
+      ),
+      body: SafeArea(
+        top: false,
+        child: ListView(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.page,
+            vertical: AppSpacing.md,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NotificationButton extends StatelessWidget {
+  const _NotificationButton({required this.count, required this.onPressed});
+
+  final int count;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      tooltip: count > 0 ? 'Notifications, $count unread' : 'Notifications',
+      onPressed: onPressed,
+      icon: Badge.count(
+        count: count,
+        isLabelVisible: count > 0,
+        child: AppIcons.notification,
       ),
     );
   }

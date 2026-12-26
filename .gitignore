@@ -72,3 +72,5 @@ app.*.map.json
 /ios/Flutter/Flutter.framework
 /ios/Flutter/Flutter.podspec
 /ios/xcuserdata/                # Xcode user data
+
+docs/
