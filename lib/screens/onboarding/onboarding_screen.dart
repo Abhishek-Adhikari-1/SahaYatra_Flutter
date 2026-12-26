@@ -23,13 +23,13 @@ class _OnboardingSlide {
 const _slides = <_OnboardingSlide>[
   _OnboardingSlide(
     icon: AppIcons.map,
-    badge: AppIcons.busBadge,
+    badge: AppIcons.bus,
     title: "See the bus live",
     body: "Follow your child's bus on the map with an accurate ETA to your pickup point.",
   ),
 
   _OnboardingSlide(
-    icon: AppIcons.notification,
+    icon: AppIcons.notificationRing,
     badge: AppIcons.checkCircle,
     title: "Know before it arrives",
     body: "Get alerts when the bus is approaching, has arrived, your child boarded and reached school.",

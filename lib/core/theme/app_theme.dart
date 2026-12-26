@@ -1,10 +1,15 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:sahayatra/core/theme/app_icons.dart';
 
 abstract final class AppPalette {
   static const Color brand = Color(0xFF1565C0); //#1565C0
 }
 
 abstract final class AppTheme {
+  static final _actionIcons = ActionIconThemeData(
+    backButtonIconBuilder: (context) => AppIcons.back,
+  );
+
   // Light theme
   static ThemeData get lightTheme {
     final scheme =
@@ -19,6 +24,7 @@ abstract final class AppTheme {
       useMaterial3: true,
       brightness: Brightness.light,
       colorScheme: scheme,
+      actionIconTheme: _actionIcons,
     );
   }
 
@@ -33,6 +39,7 @@ abstract final class AppTheme {
       useMaterial3: true,
       brightness: Brightness.dark,
       colorScheme: scheme,
+      actionIconTheme: _actionIcons,
     );
   }
 }

@@ -1,33 +1,71 @@
-import 'package:iconsax_latest/iconsax_latest.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:hugeicons/hugeicons.dart';
 
 abstract final class AppIcons {
+  static const back = HugeIcon(
+    icon: HugeIcons.strokeRoundedChevronLeft,
+    size: null,
+    matchTextDirection: true,
+  );
+
   // Navigation
-  static const home = Icon(Iconsax.home);
-  static const homeSelected = Icon(Iconsax.homeStyle3);
-  static const track = Icon(Iconsax.location);
-  static const trackSelected = Icon(Iconsax.locationStyle3);
-  static const alerts = Icon(Iconsax.notificationStyle4);
-  static const alertsSelected = Icon(Iconsax.notificationStyle1);
-  static const profile = Icon(Iconsax.profileStyle2);
-  static const profileSelected = Icon(Iconsax.profile);
-  static const students = Icon(Iconsax.profile2userStyle2);
-  static const studentsSelected = Icon(Iconsax.profile2userStyle1);
-  static const route = Icon(Iconsax.routingStyle2);
-  static const routeSelected = Icon(Iconsax.routingStyle3);
+  static const home = HugeIcon(
+    icon: HugeIcons.strokeRoundedHome05,
+    size: null,
+  );
+  static const location = HugeIcon(
+    icon: HugeIcons.strokeRoundedMapPinpoint02,
+    size: null,
+  );
+  static const notification = HugeIcon(
+    icon: HugeIcons.strokeRoundedNotification01,
+    size: null,
+  );
+  static const profile = HugeIcon(
+    icon: HugeIcons.strokeRoundedUser02,
+    size: null,
+  );
+  static const students = HugeIcon(
+    icon: HugeIcons.strokeRoundedStudents,
+    size: null,
+  );
+  static const route = HugeIcon(
+    icon: HugeIcons.strokeRoundedRoute03,
+    size: null,
+  );
 
   // Login and brand header
-  static const parent = Icon(Iconsax.peopleStyle5);
-  static const bus = Icon(Iconsax.busStyle4);
-  static const location = trackSelected;
-  static const hierarchy = Icon(Iconsax.hierarchyStyle4);
-  static const cpuCharge = Icon(Iconsax.cpuChargeStyle3);
+  static const parent = HugeIcon(
+    icon: HugeIcons.strokeRoundedUserGroup02,
+    size: null,
+  );
+  static const bus = HugeIcon(
+    icon: HugeIcons.strokeRoundedBus01,
+    size: null,
+  );
+  static const school = HugeIcon(
+    icon: HugeIcons.strokeRoundedSchool,
+    size: null,
+  );
 
   // Onboarding
-  static const map = Icon(Iconsax.mapStyle3);
-  static const busBadge = Icon(Iconsax.busStyle1);
-  static const notification = Icon(Iconsax.notification2Style2);
-  static const checkCircle = Icon(Iconsax.tickCircle);
-  static const security = Icon(Iconsax.securityStyle3);
-  static const lock = Icon(Iconsax.padlockStyle5);
+  static const map = HugeIcon(
+    icon: HugeIcons.strokeRoundedMapsLocation01,
+    size: null,
+  );
+  static const checkCircle = HugeIcon(
+    icon: HugeIcons.strokeRoundedTickDouble04,
+    size: null,
+  );
+  static const security = HugeIcon(
+    icon: HugeIcons.strokeRoundedShield01,
+    size: null,
+  );
+  static const lock = HugeIcon(
+    icon: HugeIcons.strokeRoundedLockKeyholeOpen,
+    size: null,
+  );
+  static const notificationRing = HugeIcon(
+    icon: HugeIcons.strokeRoundedBellRing,
+    size: null,
+  );
 }

@@ -205,14 +205,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.1.2"
-  iconsax_latest:
+  hugeicons:
     dependency: "direct main"
     description:
-      name: iconsax_latest
-      sha256: "6f13d3dd898395f2cf98cad6a8bb142c980edec7e4b8bd9f7fe9acee47b469da"
+      name: hugeicons
+      sha256: cbbc4c6ab916736a73e06d9372d43fda1e0fa37a80193bf30a7e1321a4ea6d81
       url: "https://pub.dev"
     source: hosted
-    version: "1.0.0"
+    version: "4.5.0"
   image:
     dependency: transitive
     description:

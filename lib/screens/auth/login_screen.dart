@@ -90,10 +90,10 @@ class _Hero extends StatelessWidget {
     return BrandHeader(
       padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
       glyphs: const [
-        (AppIcons.bus, Alignment(0.95, -0.55), 112, 0.18),
+        (AppIcons.route, Alignment(0.95, -0.55), 112, 0.18),
         (AppIcons.location, Alignment(-0.9, -0.7), 72, -0.2),
-        (AppIcons.hierarchy, Alignment(-0.75, 0.85), 88, 0.1),
-        (AppIcons.cpuCharge, Alignment(0.7, 0.9), 64, -0.12),
+        (AppIcons.bus, Alignment(-0.75, 0.85), 88, 0.1),
+        (AppIcons.school, Alignment(0.7, 0.9), 64, -0.12),
       ],
       builder: (context, foreground) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,

@@ -38,13 +38,6 @@ final appRouter = GoRouter(
 
     parentRoutes(_rootNavigatorKey),
 
-    // Keep existing driver links working.
-    GoRoute(
-      path: '/driver',
-      redirect: (context, state) =>
-          state.uri.replace(path: AppRoute.driverHome.path).toString(),
-    ),
-
     driverRoutes(_rootNavigatorKey),
   ],
 );

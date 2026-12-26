@@ -14,7 +14,6 @@ StatefulShellRoute parentRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
     (
       label: "Home",
       icon: AppIcons.home,
-      selectedIcon: AppIcons.homeSelected,
 
       routes: [
         GoRoute(
@@ -27,8 +26,7 @@ StatefulShellRoute parentRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
 
     (
       label: "Track",
-      icon: AppIcons.track,
-      selectedIcon: AppIcons.trackSelected,
+      icon: AppIcons.location,
 
       routes: [
         GoRoute(
@@ -41,8 +39,7 @@ StatefulShellRoute parentRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
 
     (
       label: "Alerts",
-      icon: AppIcons.alerts,
-      selectedIcon: AppIcons.alertsSelected,
+      icon: AppIcons.notification,
 
       routes: [
         GoRoute(
@@ -56,7 +53,6 @@ StatefulShellRoute parentRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
     (
       label: "Profile",
       icon: AppIcons.profile,
-      selectedIcon: AppIcons.profileSelected,
 
       routes: [
         GoRoute(
@@ -84,7 +80,6 @@ StatefulShellRoute parentRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
         for (final tab in parentTabs)
           NavigationDestination(
             icon: tab.icon,
-            selectedIcon: tab.selectedIcon,
             label: tab.label,
           ),
       ],

@@ -13,7 +13,6 @@ StatefulShellRoute driverRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
     (
       label: "Home",
       icon: AppIcons.home,
-      selectedIcon: AppIcons.homeSelected,
 
       routes: [
         GoRoute(
@@ -27,7 +26,6 @@ StatefulShellRoute driverRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
     (
       label: "Students",
       icon: AppIcons.students,
-      selectedIcon: AppIcons.studentsSelected,
 
       routes: [
         GoRoute(
@@ -41,7 +39,6 @@ StatefulShellRoute driverRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
     (
       label: "Route",
       icon: AppIcons.route,
-      selectedIcon: AppIcons.routeSelected,
 
       routes: [
         GoRoute(
@@ -55,7 +52,6 @@ StatefulShellRoute driverRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
     (
       label: "Profile",
       icon: AppIcons.profile,
-      selectedIcon: AppIcons.profileSelected,
 
       routes: [
         GoRoute(
@@ -74,7 +70,6 @@ StatefulShellRoute driverRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
         for (final tab in driverTabs)
           NavigationDestination(
             icon: tab.icon,
-            selectedIcon: tab.selectedIcon,
             label: tab.label,
           ),
       ],
