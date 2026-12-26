@@ -11,10 +11,13 @@ abstract final class AppTheme {
   static ThemeData get darkTheme => _build(Brightness.dark);
 
   static ThemeData _build(Brightness brightness) {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: AppPalette.brand,
-      brightness: brightness,
-    );
+    final scheme =
+        ColorScheme.fromSeed(
+          seedColor: AppPalette.brand,
+          brightness: brightness,
+        ).copyWith(
+          primary: brightness == Brightness.light ? AppPalette.brand : null,
+        );
     const buttonShape = WidgetStatePropertyAll<OutlinedBorder>(
       RoundedRectangleBorder(borderRadius: AppRadius.all),
     );
@@ -22,9 +25,7 @@ abstract final class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
-      colorScheme: brightness == Brightness.light
-          ? scheme.copyWith(primary: AppPalette.brand)
-          : scheme,
+      colorScheme: scheme,
 
       actionIconTheme: ActionIconThemeData(
         backButtonIconBuilder: (context) => AppIcons.back,
@@ -45,7 +46,26 @@ abstract final class AppTheme {
         border: OutlineInputBorder(borderRadius: AppRadius.all),
       ),
 
-      navigationBarTheme: const NavigationBarThemeData(
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: brightness == Brightness.light
+            ? scheme.surfaceContainerLowest
+            : scheme.surfaceContainer,
+        indicatorColor: scheme.primaryContainer,
+        iconTheme: WidgetStateProperty.resolveWith(
+          (states) => IconThemeData(
+            color: states.contains(WidgetState.selected)
+                ? scheme.primary
+                : scheme.onSurfaceVariant,
+          ),
+        ),
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          final selected = states.contains(WidgetState.selected);
+          return TextStyle(
+            color: selected ? scheme.primary : scheme.onSurfaceVariant,
+            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+            fontSize: 12,
+          );
+        }),
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
       ),
 
