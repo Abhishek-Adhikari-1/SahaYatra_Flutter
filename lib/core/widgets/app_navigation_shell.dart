@@ -39,7 +39,6 @@ class AppNavigationShell extends StatelessWidget {
           onDestinationSelected: _onDestinationSelected,
           destinations: destinations,
           animationDuration: AppDurations.mediumAnimation,
-          labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         ),
       ),
     );

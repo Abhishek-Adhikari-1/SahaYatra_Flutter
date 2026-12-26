@@ -161,13 +161,13 @@ Validator phoneNumberValidator({String? message}) {
     digitsOnly(
       message: message ?? "Phone number must contain only digits",
     ),
-    exactLength(
-      10,
-      message: message ?? "Phone number must be 10 digits",
-    ),
     startsWithAny(
       ["97", "98"],
       message: message ?? "Phone number must start with 97 or 98",
+    ),
+    exactLength(
+      10,
+      message: message ?? "Phone number must be 10 digits",
     ),
   ]);
 }

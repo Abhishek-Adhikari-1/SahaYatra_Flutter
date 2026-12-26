@@ -4,13 +4,13 @@ import 'package:material_ui/material_ui.dart';
 class AppLoading extends StatelessWidget {
   const AppLoading({
     super.key,
-    this.strokeCap = StrokeCap.round,
-    this.strokeWidth = 2,
+    this.strokeCap,
+    this.strokeWidth,
     this.color,
   });
 
-  final StrokeCap strokeCap;
-  final double strokeWidth;
+  final StrokeCap? strokeCap;
+  final double? strokeWidth;
   final Color? color;
 
   @override
