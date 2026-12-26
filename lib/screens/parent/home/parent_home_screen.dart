@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sahayatra/core/router/app_route.dart';
 import 'package:sahayatra/core/theme/app_icons.dart';
 import 'package:sahayatra/core/theme/app_tokens.dart';
+import 'package:sahayatra/screens/parent/home/_widgets/parent_home_header.dart';
 
 class ParentHomeScreen extends StatelessWidget {
   const ParentHomeScreen({super.key});
@@ -30,13 +31,13 @@ class ParentHomeScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: SafeArea(
+      body: const SafeArea(
         top: false,
-        child: ListView(
-          padding: const EdgeInsets.symmetric(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(
             horizontal: AppSpacing.page,
-            vertical: AppSpacing.md,
           ),
+          child: ParentHomeHeader(firstName: 'Abhishek'),
         ),
       ),
     );

@@ -8,6 +8,7 @@ abstract final class AppAssets {
   static const String logo = 'assets/images/sahayatra_logo.svg';
   static const String logoImg = 'assets/images/sahayatra_logo.png';
   static const String logoLong = 'assets/images/sahayatra_logo_long.png';
+  static const String school = 'assets/images/school.svg';
 
   static const AssetImage logoLongImage = AssetImage(logoLong);
   static const AssetImage logoImage = AssetImage(logoImg);
@@ -23,7 +24,7 @@ abstract final class AppSpacing {
   static const double xxl = 32;
 
   // Horizontal page gutter.
-  static const double page = xl;
+  static const double page = md;
 }
 
 // Corner radius shared by buttons, inputs, cards, chips, dialogs and sheets.

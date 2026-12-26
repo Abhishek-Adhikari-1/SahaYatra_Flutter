@@ -1,0 +1,38 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 92">
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="#f4faff"/><stop offset="1" stop-color="#aad7ff"/>
+    </linearGradient>
+    <linearGradient id="roof" x2="0" y2="1">
+      <stop stop-color="#147df5"/><stop offset="1" stop-color="#55b8ff"/>
+    </linearGradient>
+    <linearGradient id="leaf" x2="1" y2="1">
+      <stop stop-color="#45c2cd"/><stop offset="1" stop-color="#98e4d2"/>
+    </linearGradient>
+    <g id="tree">
+      <path fill="url(#leaf)" d="M-5 32C-22 32-22 13-12 11C-13-6 10-7 10 10C23 14 19 33 5 32Z"/>
+      <path fill="none" stroke="#319eae" stroke-width="2" stroke-linecap="round" d="M0 42V19M0 27l-6-5M0 31l6-6"/>
+    </g>
+    <g id="windows" fill="url(#roof)">
+      <rect width="7" height="9" rx="1"/><rect x="13" width="7" height="9" rx="1"/>
+    </g>
+    <g id="wing">
+      <path fill="url(#wall)" d="M48 48h36v37H48z"/>
+      <path fill="url(#roof)" d="M43 50l9-13h32v13z"/>
+      <use xlink:href="#windows" x="54" y="55"/><use xlink:href="#windows" x="54" y="69"/>
+    </g>
+  </defs>
+  <path fill="#bcdfff" d="M41 15q0-8 10-8q8-14 20-2q12-1 13 10Z"/>
+  <ellipse cx="100" cy="86" rx="99" ry="3" fill="#92d6ee"/>
+  <path fill="#92dcca" d="M25 85q6-15 18-9q10-12 21 9M138 85q10-18 22-9q10-6 18 9"/>
+  <use xlink:href="#tree" x="22" y="43"/><use xlink:href="#tree" x="178" y="43"/>
+  <use xlink:href="#wing"/><use xlink:href="#wing" transform="translate(200 0) scale(-1 1)"/>
+  <path stroke="#398df5" stroke-width="2" d="M100 24V5"/>
+  <path fill="#62b1ff" d="M101 5c7-3 11 5 19 1l-3 5 3 4c-8 4-13-4-19-1Z"/>
+  <path fill="url(#wall)" d="M78 85V38l22-14 22 14v47Z"/>
+  <path fill="url(#roof)" d="M73 38l27-18 27 18-3 5-24-16-24 16Z"/>
+  <circle cx="100" cy="41" r="5" fill="white" stroke="#57aaff" stroke-width="2"/>
+  <path stroke="#57aaff" stroke-width="1.5" fill="none" d="M100 38v3l2 1"/>
+  <path fill="url(#roof)" d="M84 52h7v9h-7zM97 52h6v9h-6zM109 52h7v9h-7zM92 84V69q8-8 16 0v15Z"/>
+  <path fill="#8ac6ff" d="M88 82h24v3h4v2H84v-2h4Z"/>
+</svg>
